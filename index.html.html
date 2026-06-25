@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAVERICK MARKETING PARTNERS, LLC | Enterprise Growth & Digital Infrastructure</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        /* Modern Reset & Base Styles */
+        :root {
+            --bg-main: #0B0F19;
+            --bg-card: #131A2C;
+            --accent: #3B82F6;
+            --accent-glow: #2563EB;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --border: #1E293B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .nav-btn {
+            background-color: var(--accent);
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-glow);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px 0;
+            position: relative;
+            background: radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .tagline {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.25);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-glow);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(59, 130, 246, 0.35);
+        }
+
+        /* Services Framework */
+        .services-section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            max-width: 700px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .pillar {
+            margin-bottom: 5rem;
+        }
+
+        .pillar:last-child {
+            margin-bottom: 0;
+        }
+
+        .pillar-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .pillar-header i {
+            font-size: 1.75rem;
+            color: var(--accent);
+        }
+
+        .pillar-header h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Bespoke Solutions Callout */
+        .bespoke-box {
+            background: linear-gradient(135deg, #131A2C 0%, #0E1524 100%);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 3rem;
+            margin-top: 6px;
+        }
+
+        .bespoke-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .bespoke-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .bespoke-title h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .bespoke-title span {
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+
+        .bespoke-desc p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Action / Contact Section */
+        .cta-section {
+            padding: 120px 0;
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 60%);
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .email-link {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .email-link:hover {
+            color: var(--accent);
+            border-bottom-color: var(--text-main);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #070A12;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            color: #FFFFFF;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .footer-container { flex-direction: column; gap: 1rem; text-align: center; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">MAVERICK MARKETING PARTNERS, <span>LLC</span></a>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#solutions">Our Solutions</a></li>
+                    <li><a href="#custom">Bespoke Strategies</a></li>
+                    <li><a href="#contact" class="nav-btn">Get In Touch</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="tagline">Enterprise Scale Execution</span>
+            <h1>Engineered Marketing Solutions for Market Authority.</h1>
+            <p>We deliver an integrated suite of marketing solutions designed to build your brand’s foundation, accelerate market acquisition, and scale your operations through data-driven strategy.</p>
+            <a href="#solutions" class="btn">Explore Capabilities <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Services Framework Section -->
+    <section id="solutions" class="services-section">
+        <div class="container">
+            
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Architecting comprehensive infrastructure and growth loops tailored for institutional velocity.</p>
+            </div>
+
+            <!-- Pillar 1 -->
+            <div class="pillar">
+                <div class="pillar-header">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Digital Infrastructure &amp; Brand Assets</h3>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h4>Web Design &amp; Development</h4>
+                        <p>End-to-end website creation, structural editing, and user-experience (UX) optimization to maximize visitor conversion.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Corporate Blogging &amp; Editorial Content</h4>
+                        <p>Strategic content ideation, ghostwriting, and managed publishing schedules to build industry thought leadership.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Creative Asset Production</h4>
+                        <p>Multi-channel marketing collateral, digital ad creatives, visual brand assets, and multi-media sales enablement tools.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="pillar">
+                <div class="pillar-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Growth Engineering &amp; Performance Marketing</h3>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h4>Next-Gen Search Optimization (SEO / AIO / GEO)</h4>
+                        <p>Future-proofing your visibility across traditional Search Engines (SEO), Artificial Intelligence engines (AIO), and Generative Search Environments (GEO).</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Paid Media &amp; Ad Spend Management</h4>
+                        <p>Quantitative management of your digital advertising budget across major ad networks, focused on maximizing Return on Ad Spend (ROAS).</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Lifecycle &amp; Email Marketing</h4>
+                        <p>Data-driven email campaigns, automated nurture sequences, and audience segmentation designed to maximize customer lifetime value.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="pillar">
+                <div class="pillar-header">
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>Strategic Oversight &amp; Enterprise Scale</h3>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h4>Corporate Summits &amp; Conference Management</h4>
+                        <p>Full-scale conceptualization, production, and execution of virtual and in-person corporate events to drive high-value B2B pipeline.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Advanced Analytics &amp; Business Intelligence</h4>
+                        <p>Implementation of robust tracking frameworks (GA4, server-side tracking) and custom executive dashboards for real-time ROI transparency.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Marketing Vendor Oversight</h4>
+                        <p>Serving as your centralized fractional leadership team to manage external contractors, specialists, and third-party agencies seamlessly.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom / Bespoke Section Below Framework -->
+            <div id="custom" style="padding-top: 4rem;">
+                <div class="bespoke-box">
+                    <div class="bespoke-grid">
+                        <div class="bespoke-title">
+                            <span>Agile Capabilities</span>
+                            <h3>Bespoke &amp; Custom Solutions</h3>
+                        </div>
+                        <div class="bespoke-desc">
+                            <p>Every enterprise faces a distinct set of market challenges. Beyond our core capabilities, we routinely architect custom strategies, pilot new marketing technologies, and deploy specialized campaigns tailored to your precise operational needs. If your growth strategy requires a highly specific or unconventional marketing solution, our team has the technical capability to build and execute it.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section id="contact" class="cta-section">
+        <div class="container cta-content">
+            <h2>Initiate Architecture</h2>
+            <p>Ready to deploy high-conversion infrastructure and capture high-intent demand? Contact our team today for a custom analysis.</p>
+            <div style="margin-top: 2rem;">
+                <a href="mailto:info@maverick-m.com" class="email-link">info@maverick-m.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-logo">
+                MAVERICK MARKETING PARTNERS, LLC
+            </div>
+            <div>
+                &copy; 2026 MAVERICK MARKETING PARTNERS, LLC. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
